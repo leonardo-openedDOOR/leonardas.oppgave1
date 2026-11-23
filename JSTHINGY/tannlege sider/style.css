@@ -1,0 +1,576 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7f2;
+    color: #26352c;
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+}
+
+.logo {
+    color: #247448;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #26352c;
+}
+
+.nav-links a:hover {
+    color: #247448;
+}
+
+.login-btn,
+.hero-btn {
+    background: #247448;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.hero-btn {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+/* Hero Section */
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: #dcefe2;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+/* Calendar */
+
+.schedule {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0;
+}
+
+.calendar-controls button {
+    padding: 12px 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.weeks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.week {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    min-height: 300px;
+}
+
+.notice {
+    margin-top: 25px;
+    color: #73551d;
+}
+
+/* Trip cards - used later in JS */
+
+.trip-card {
+    background: #eff7f0;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.trip-card:hover {
+    background: #d4ebda;
+}
+
+/* Modal */
+
+#trip-modal {
+    width: min(500px, 90%);
+    border: none;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+#trip-modal::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .weeks {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.trip-card {
+    display: block;
+    width: 100%;
+    border: none;
+    text-align: left;
+    font: inherit;
+    transition: 0.2s;
+}
+
+.trip-card strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.trip-card p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.calendar-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.trip-card:focus-visible {
+    outline: 3px solid #247448;
+    outline-offset: 2px;
+}
+
+
+/* =========================
+   CREATE TRIP PAGE
+========================= */
+
+.form-page {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.form-page h1 {
+    color: #247448;
+    font-size: 32px;
+}
+
+.form-page > p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Form container */
+
+.trip-form {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Two columns */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Individual field */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Inputs */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    background: white;
+    color: #26352c;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid #247448;
+    border-color: #247448;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Preview button */
+
+.submit-btn {
+    width: 100%;
+    margin-top: 30px;
+    padding: 15px;
+    background: #247448;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #195c37;
+}
+
+/* Preview result */
+
+.preview-output {
+    margin-top: 25px;
+    background: #e1f3e5;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.preview-output[hidden] {
+    display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .trip-form {
+        padding: 20px;
+    }
+}
+
+
+/* =========================
+   REGISTRATION PAGE
+========================= */
+
+.registration-page {
+    max-width: 1150px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.registration-header {
+    margin-bottom: 35px;
+}
+
+.registration-header h1 {
+    color: #247448;
+    font-size: 32px;
+}
+
+.registration-header p {
+    color: #666;
+}
+
+/* Two-column layout */
+
+.registration-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Trip list */
+
+.trip-list-panel,
+.trip-details-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.trip-list-panel h2 {
+    margin-top: 0;
+}
+
+.trip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Individual trips */
+
+.trip-option {
+    width: 100%;
+    text-align: left;
+    background: #f0f7f1;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 18px;
+    cursor: pointer;
+    font-family: inherit;
+    color: #26352c;
+}
+
+.trip-option:hover {
+    background: #dcefe2;
+}
+
+.trip-option[aria-pressed="true"] {
+    border-color: #247448;
+    background: #e1f3e5;
+}
+
+.trip-option:focus-visible {
+    outline: 3px solid #247448;
+    outline-offset: 2px;
+}
+
+.trip-option strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.trip-option p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.trip-spaces {
+    color: #247448;
+}
+
+/* Selected trip details */
+
+.trip-details-panel h2 {
+    color: #247448;
+    margin-top: 0;
+}
+
+.trip-details-panel p {
+    line-height: 1.6;
+}
+
+.trip-status {
+    background: #e1f3e5;
+    padding: 12px;
+    border-radius: 8px;
+    color: #247448;
+    font-weight: bold;
+}
+
+.trip-status.full {
+    background: #fce8e8;
+    color: #a32626;
+}
+
+.registration-weather {
+    background: #eaf3ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.registration-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: #247448;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.registration-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.registration-help {
+    color: #666;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .registration-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* FINAL NAVIGATION DESIGN */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 5%;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    color: #247448;
+    font-size: 28px;
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #26352c;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    color: #247448;
+}
+
+.login-btn {
+    background: #247448;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+}
+
+.login-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+
+/* RESPONSIVE IMPROVEMENTS */
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .weeks,
+    .registration-layout,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .calendar-controls {
+        gap: 10px;
+    }
+
+    .calendar-controls button {
+        flex: 1;
+        padding: 12px 8px;
+    }
+
+    .schedule,
+    .form-page,
+    .registration-page {
+        margin: 30px auto;
+    }
+
+    .trip-form {
+        padding: 20px;
+    }
+}
+

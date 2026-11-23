@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LevaLeva - Trimturer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+<header>
+    <nav class="navbar" aria-label="Hovedmeny">
+
+        <div class="nav-links">
+            <a href="index.html">Forside</a>
+            <a href="pamelding.html">Påmelding</a>
+            <a href="opprett-tur.html">Opprett tur</a>
+        </div>
+
+        <button class="login-btn" type="button" disabled>
+            Logg inn med ID-porten
+        </button>
+
+        <h2 class="logo">LevaLeva<span>.</span></h2>
+
+    </nav>
+</header>
+
+    <main>
+
+        <section class="hero">
+            <h1>Velkommen til LevaLeva</h1>
+
+            <p>
+                Bli med på trimturer i Levanger!
+                Finn en tur som passer for deg.
+            </p>
+
+            <a href="#ukeplan" class="hero-btn">
+                Se tilgjengelige turer
+            </a>
+        </section>
+
+        <section id="ukeplan" class="schedule">
+
+            <h2>Turkalender</h2>
+
+            <p>
+                Se hvilke turer som er tilgjengelige.
+                Klikk på en tur for mer informasjon.
+            </p>
+
+            <div class="calendar-controls">
+                <button id="previous-week">
+                    ← Forrige uke
+                </button>
+
+                <button id="next-week">
+                    Neste uke →
+                </button>
+            </div>
+
+            <div class="weeks">
+
+                <div class="week">
+                    <h3 id="week1-title">Denne uka</h3>
+                    <div id="week1-trips"></div>
+                </div>
+
+                <div class="week">
+                    <h3 id="week2-title">Neste uke</h3>
+                    <div id="week2-trips"></div>
+                </div>
+
+            </div>
+
+            <p class="notice">
+                Obs! Turene kan bli endret eller avlyst.
+            </p>
+
+        </section>
+
+    </main>
+
+    <dialog id="trip-modal">
+        <div id="modal-content"></div>
+        <button id="close-modal">Lukk</button>
+    </dialog>
+
+    <script src="turer.js"></script>
+    <script src="app.js"></script>
+
+    
+</body>
+</html>

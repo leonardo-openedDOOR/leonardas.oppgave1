@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Påmelding - LevaLeva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   
+<header>
+    <nav class="navbar" aria-label="Hovedmeny">
+
+        <div class="nav-links">
+            <a href="index.html">Forside</a>
+            <a href="pamelding.html">Påmelding</a>
+            <a href="opprett-tur.html">Opprett tur</a>
+        </div>
+
+        <button class="login-btn" type="button" disabled>
+            Logg inn med ID-porten
+        </button>
+
+        <h2 class="logo">LevaLeva<span>.</span></h2>
+
+    </nav>
+</header>
+
+
+    <main class="registration-page">
+
+        <div class="registration-header">
+            <h1>Påmelding til trimturer</h1>
+
+            <p>
+                Velg en tur for å se mer informasjon
+                og tilgjengelige plasser.
+            </p>
+        </div>
+
+        <div class="registration-layout">
+
+            <!-- Available trips -->
+            <section class="trip-list-panel">
+
+                <h2>Kommende turer</h2>
+
+                <div id="trip-list" class="trip-list">
+                    <!-- Trips added using JavaScript -->
+                </div>
+
+            </section>
+
+            <!-- Selected trip information -->
+            <section
+                id="trip-details"
+                class="trip-details-panel"
+                aria-label="Turdetaljer"
+                aria-live="polite">
+
+                <p>Velg en tur for å se detaljer.</p>
+
+            </section>
+
+        </div>
+
+        <p class="notice">
+            Obs! Turene kan bli endret eller avlyst.
+        </p>
+
+    </main>
+
+    <script src="turer.js"></script>
+    <script src="pamelding.js"></script>
+
+</body>
+</html>

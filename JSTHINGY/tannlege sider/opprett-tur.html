@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Opprett tur - LevaLeva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+<header>
+    <nav class="navbar" aria-label="Hovedmeny">
+
+        <div class="nav-links">
+            <a href="index.html">Forside</a>
+            <a href="pamelding.html">Påmelding</a>
+            <a href="opprett-tur.html">Opprett tur</a>
+        </div>
+
+        <button class="login-btn" type="button" disabled>
+            Logg inn med ID-porten
+        </button>
+
+        <h2 class="logo">LevaLeva<span>.</span></h2>
+
+    </nav>
+</header>
+
+
+    <main class="form-page">
+
+        <h1>Opprett ny tur</h1>
+        <p>
+            Fyll inn informasjonen om turen.
+            Dette er en forhåndsvisning, ikke ekte lagring.
+        </p>
+
+        <form id="trip-form" class="trip-form">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="navn">Navn på tur</label>
+                    <input
+                        type="text"
+                        id="navn"
+                        name="navn"
+                        placeholder="F.eks. Tur langs Levangerelva"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dato">Dato</label>
+                    <input
+                        type="date"
+                        id="dato"
+                        name="dato"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="klokkeslett">Klokkeslett</label>
+                    <input
+                        type="time"
+                        id="klokkeslett"
+                        name="klokkeslett"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="turleder">Turleder</label>
+                    <input
+                        type="text"
+                        id="turleder"
+                        name="turleder"
+                        placeholder="Navn på turleder"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="maksPlasser">
+                        Maks antall plasser
+                    </label>
+                    <input
+                        type="number"
+                        id="maksPlasser"
+                        name="maksPlasser"
+                        min="1"
+                        max="100"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="startsted">Startsted</label>
+                    <input
+                        type="text"
+                        id="startsted"
+                        name="startsted"
+                        placeholder="F.eks. Levanger sentrum"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rute">Hvor går turen?</label>
+                    <input
+                        type="text"
+                        id="rute"
+                        name="rute"
+                        placeholder="Beskriv turens rute"
+                        required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="varighet">Varighet</label>
+                    <select id="varighet"
+                            name="varighet" required>
+                        <option value="">Velg varighet</option>
+                        <option value="30 minutter">
+                            30 minutter
+                        </option>
+                        <option value="1 time">1 time</option>
+                        <option value="1 time og 30 minutter">
+                            1 time og 30 minutter
+                        </option>
+                        <option value="2 timer">2 timer</option>
+                        <option value="3 timer">3 timer</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="ekstraInfo">
+                        Ekstra informasjon
+                    </label>
+                    <textarea
+                        id="ekstraInfo"
+                        name="ekstraInfo"
+                        rows="4"
+                        placeholder="F.eks. tilrettelagt for rullestolbrukere, fruktpause..."
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Forhåndsvis tur
+            </button>
+
+        </form>
+
+        <section id="trip-preview"
+                 class="preview-output"
+                 aria-live="polite"
+                 hidden>
+        </section>
+
+    </main>
+
+    <script src="js/opprett-tur.js"></script>
+
+</body>
+</html>
