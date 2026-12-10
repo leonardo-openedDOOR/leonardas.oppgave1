@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innherred - Working Hours</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 20px;
+            font-family: Arial, sans-serif;
+            background: #f7f8f7;
+            color: #333;
+        }
+
+        /* Header */
+
+        header {
+            border-bottom: 1px solid #dce3de;
+            padding: 10px;
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            width: 200px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main layout */
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 20px;
+        }
+
+        .section {
+            background: white;
+            border: 1px solid #dce3de;
+            border-radius: 8px;
+            min-height: 400px;
+            overflow: hidden;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #365b43;
+            padding: 16px;
+            background: #eaf2ec;
+            border-bottom: 1px solid #dce3de;
+            margin: 0;
+        }
+
+        /* Weekly plan */
+
+        .weekly-plan {
+            width: 100%;
+            overflow-x: auto;
+            padding: 15px;
+        }
+
+        .weekly-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: center;
+            background: white;
+            color: #333;
+        }
+
+        .weekly-table th {
+            background: #e2eee5;
+            color: #28613d;
+            padding: 13px 8px;
+            border: 1px solid #cbd9ce;
+            font-weight: 600;
+        }
+
+        .weekly-table td {
+            padding: 13px 8px;
+            border: 1px solid #dce3de;
+            min-width: 75px;
+        }
+
+        /* Time column */
+
+        .weekly-table td:first-child {
+            background: #f1f4f2;
+            color: #59665d;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Work cells */
+
+        .weekly-table tbody td:not(:first-child) {
+            background: #e8f3eb;
+            color: #36704a;
+            font-weight: 500;
+        }
+
+        .weekly-table tbody td:not(:first-child):hover {
+            background: #d2e8d8;
+            cursor: pointer;
+        }
+
+        /* Employee list */
+
+        .employee-list {
+            padding: 20px;
+        }
+
+        .employee {
+            display: grid;
+            grid-template-columns: 70px 1fr 100px 90px;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e5e1;
+        }
+
+        .profile {
+            width: 55px;
+            height: 55px;
+            background: #edf2ee;
+            border: 1px solid #d5dfd7;
+            border-radius: 50%;
+        }
+
+        .employee-name {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .time {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #69746c;
+        }
+
+        .status {
+            background: #e8f3eb;
+            color: #36704a;
+            border: 1px solid #d2e5d7;
+            border-radius: 20px;
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* Different employee statuses */
+
+        .employee:nth-child(2) .status {
+            background: #f9eaea;
+            color: #a54b4b;
+            border-color: #efd3d3;
+        }
+
+        .employee:nth-child(3) .status {
+            background: #fff3dc;
+            color: #98702e;
+            border-color: #f0dfb9;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 1000px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 10px;
+            }
+
+            .employee {
+                grid-template-columns: 50px 1fr 75px;
+                gap: 8px;
+            }
+
+            .profile {
+                width: 42px;
+                height: 42px;
+            }
+
+            .employee-name {
+                font-size: 15px;
+            }
+
+            .employee .status {
+                display: none;
+            }
+
+            .weekly-table {
+                font-size: 11px;
+            }
+
+            .weekly-table th,
+            .weekly-table td {
+                padding: 10px 6px;
+                min-width: 85px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <div class="logo">
+            <img src="IMM_logo_ny.png" alt="Innherred logo" width="150">
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+
+    <main class="dashboard">
+
+        <!-- Weekly plan -->
+
+        <section class="section">
+            <h2>Weekly Plan</h2>
+
+            <div class="weekly-plan">
+                <table class="weekly-table">
+
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>08:00 - 09:00</td>
+                            <td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td>
+                        </tr>
+                        <tr>
+                            <td>09:00 - 10:00</td>
+                            <td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td>
+                        </tr>
+                        <tr>
+                            <td>10:00 - 11:00</td>
+                            <td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td>
+                        </tr>
+                        <tr>
+                            <td>11:00 - 12:00</td>
+                            <td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td>
+                        </tr>
+                        <tr>
+                            <td>12:00 - 13:00</td>
+                            <td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td>
+                        </tr>
+                        <tr>
+                            <td>13:00 - 14:00</td>
+                            <td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td>
+                        </tr>
+                        <tr>
+                            <td>14:00 - 15:00</td>
+                            <td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td>
+                        </tr>
+                        <tr>
+                            <td>15:00 - 16:00</td>
+                            <td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td><td>WORK</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </section>
+
+        <!-- Employee check-in list -->
+
+        <section class="section">
+            <h2>Employee Check-in List</h2>
+
+            <div class="employee-list">
+
+                <div class="employee">
+                    <div class="profile"></div>
+                    <div class="employee-name">Name</div>
+                    <div class="time">
+                        08:05 AM<br>
+                        12:00 PM
+                    </div>
+                    <div class="status">Present</div>
+                </div>
+
+                <div class="employee">
+                    <div class="profile"></div>
+                    <div class="employee-name">Name</div>
+                    <div class="time">
+                        08:05 AM<br>
+                        12:00 PM
+                    </div>
+                    <div class="status">Absent</div>
+                </div>
+
+                <div class="employee">
+                    <div class="profile"></div>
+                    <div class="employee-name">Name</div>
+                    <div class="time">
+                        08:05 AM<br>
+                        12:00 PM
+                    </div>
+                    <div class="status">Late</div>
+                </div>
+
+                <div class="employee">
+                    <div class="profile"></div>
+                    <div class="employee-name">Name</div>
+                    <div class="time">
+                        08:05 AM<br>
+                        12:00 PM
+                    </div>
+                    <div class="status">Present</div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
